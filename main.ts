@@ -196,7 +196,11 @@ function rank(snapshot: { games?: unknown }): string[] {
 }
 
 function main(): void {
-  const inputDir = process.env.INPUT_DIR ?? '/input';
+  // The harness mounts the input and output directories and names them
+  // through MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR (the process driver sets
+  // them to host directories; a containerized driver sets them to /input
+  // and /output). INPUT_DIR / OUTPUT_DIR are local-testing aliases.
+  const inputDir = process.env.MAKEFUN_INPUT_DIR ?? process.env.INPUT_DIR ?? '/input';
   const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? process.env.OUTPUT_DIR ?? '/output';
   let names: string[] = [];
   try {

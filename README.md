@@ -40,9 +40,12 @@ practice snapshots, not to real-world Roblox intuition:
 ## Run it
 
 The grader runs `node /bot/main.ts` with no arguments. The program reads
-`/input/<id>.in` and writes `/output/<id>.out` as `{"ranked": [...]}`.
-For local testing, `INPUT_DIR` and `OUTPUT_DIR` (or `MAKEFUN_OUTPUT_DIR`)
-override the input and output directories. It is deterministic, uses no
+the input directory named by `MAKEFUN_INPUT_DIR` (`/input` in the container)
+and writes `<id>.out` files to the directory named by
+`MAKEFUN_OUTPUT_DIR` (`/output` in the container), each as
+`{"ranked": [...]}`.
+For local testing, `INPUT_DIR` and `OUTPUT_DIR` are aliases for the same
+two directories. It is deterministic, uses no
 network, and runs in milliseconds on a snapshot of a few hundred games.
 To reproduce the scores below, put one `.in` file in a directory, run
 `INPUT_DIR=<dir> OUTPUT_DIR=<out> node main.ts`, then score `<out>/<id>.out`
